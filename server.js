@@ -9,7 +9,31 @@ dotenv.config();
 const app = express();
 
 // Middleware
-app.use(cors());
+// ⭐ Allow specific frontend URLs
+const allowedOrigins = [
+  "https://elegant-strudel-336057.netlify.app",  // Production
+  "http://localhost:5173",                       // Vite local
+  "http://localhost:3000"                        // React CRA (optional)
+];
+
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      // Allow requests with no origin (like mobile apps / Postman)
+      if (!origin) return callback(null, true);
+
+      if (allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("CORS blocked: " + origin));
+      }
+    },
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    credentials: true
+  })
+);
+
+// Body parser
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
