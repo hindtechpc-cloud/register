@@ -46,7 +46,7 @@ const studentSchema = new mongoose.Schema({
     transactionId: { type: String, required: true, unique: true },
     paymentDateTime: { type: String, required: true },
     screenshotName: { type: String },
-    screenshotPath: { type: String },
+    paymentScreenshot: { type: String },
     mode: { type: String, default: 'QR Code Payment' },
     paymentStatus: { type: String, default: 'pending', enum: ['pending', 'verified', 'rejected'] }
   },
